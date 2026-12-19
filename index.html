@@ -61,7 +61,27 @@ function render(){ $("products").innerHTML=items.map(p=>`<article class="product
 function update(){let p=items.find(x=>x.id===selected),q=Math.max(1,parseInt($("qty").value)||1);$("chosen").textContent=p[lang];$("total").textContent=(p.price*q).toLocaleString()+" ກີບ"}
 $("qty").addEventListener("input",update);
 $("language").onchange=e=>{lang=e.target.value;document.querySelectorAll("[data-th]").forEach(el=>el.textContent=el.dataset[lang]);render();update()};
-$("order").onclick=()=>{let p=items.find(x=>x.id===selected),q=Math.max(1,parseInt($("qty").value)||1);let msg=`ສັ່ງຈອງ / สั่งจอง\\nสินค้า: ${p.th}\\nจำนวน: ${q}\\nยอดรวม: ${(p.price*q).toLocaleString()} กีบ\\nชื่อ: ${$("name").value}\\nโทร: ${$("phone").value}\\nที่อยู่: ${$("address").value}\\nวันรับ: ${$("date").value}\\nชำระ: ${document.querySelector('input[name=pay]:checked').value}`;alert("คัดลอกข้อความคำสั่งจองนี้ แล้วส่งให้ร้านทาง WhatsApp หรือช่องทางติดต่อของร้าน:\\n\\n"+msg)};
+
+$("order").onclick=()=>{
+let p=items.find(x=>x.id===selected);
+if(!p){alert("กรุณาเลือกสินค้าก่อน");return;}
+
+let q=Math.max(1,parseInt($("qty").value)||1);
+let pay=document.querySelector('input[name=pay]:checked');
+
+let msg=`ສັ່ງຈອງສິນຄ້າ
+สินค้า: ${p.th}
+จำนวน: ${q}
+ยอดรวม: ${(p.price*q).toLocaleString()} กีบ
+ชื่อ: ${$("name").value}
+โทร: ${$("phone").value}
+ที่อยู่: ${$("address").value}
+วันรับ: ${$("date").value}
+ชำระ: ${pay?pay.value:"ยังไม่ระบุ"}`;
+
+let url="https://wa.me/8562096253900?text="+encodeURIComponent(msg);
+window.location.href=url
+;};
 render();update();
 </script>
 </body></html>
