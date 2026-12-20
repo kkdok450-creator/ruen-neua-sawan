@@ -72,7 +72,7 @@ kg:"IMG_25661208_180338.jpg"
 $("products").innerHTML=items.map(p=>`<article class="product ${p.id===selected?'selected':''}" data-id="${p.id}">
 <img src="${photos[p.id]}" alt="${p[lang]}" sstyle"width:100%;height:180px;object-fit:cover;border-radius:10px">
 <h3>${p[lang]}</h3>
-<p>${p.unit}</p>
+<p>${p["unit_"+lang]}</p>
 <div class="price">${p.price.toLocaleString()} ກີບ</div>
 </article>`).join("");
 document.querySelectorAll(".product").forEach(el=>el.onclick=()=>{
