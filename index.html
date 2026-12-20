@@ -60,7 +60,6 @@ const items=[
 ];let selected="vac",lang="th";
 
 
-
 const $=id=>document.getElementById(id);
 
 function render(){
@@ -71,7 +70,7 @@ vac:"vacuum-100g.jpg",
 kg:"IMG_25661208_180338.jpg"
 };
 $("products").innerHTML=items.map(p=>`<article class="product ${p.id===selected?'selected':''}" data-id="${p.id}">
-<img src="${photos[p.id]}" alt="${p[lang]}" style="width:100%;height:180px;object-fit:cover;border-radius:10px">
+<img src="${photos[p.id]}" alt="${p[lang]}" sstyle"width:100%;height:180px;object-fit:cover;border-radius:10px">
 <h3>${p[lang]}</h3>
 <p>${p.unit}</p>
 <div class="price">${p.price.toLocaleString()} ກີບ</div>
