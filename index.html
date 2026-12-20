@@ -57,7 +57,27 @@ const items=[
 {id:"kg",th:"เนื้อสวรรค์ 1 กิโลกรัม",lo:"ເນື້ອສະຫວັນ 1 ກິໂລ",price:400000,unit:"1 กก."}
 ];let selected="vac",lang="th";
 const $=id=>document.getElementById(id);
-function render(){ $("products").innerHTML=items.map(p=>`<article class="product ${p.id===selected?'selected':''}" data-id="${p.id}"><div class="symbol">🥩</div><h3>${p[lang]}</h3><p>${p.unit}</p><div class="price">${p.price.toLocaleString()} ກີບ</div></article>`).join("");document.querySelectorAll(".product").forEach(el=>el.onclick=()=>{selected=el.dataset.id;render();update()});}
+
+function render(){
+const photos={
+bag5:"IMG20260825130353.jpg",
+bag10:"IMG20260712115658.jpg",
+vac:"Messenger_creation_1B6E719E-230F-4971-B0E7-C7E6D85197.jpeg",
+kg:"IMG_25661208_180338.jpg"
+};
+$("products").innerHTML=items.map(p=>`<article class="product ${p.id===selected?'selected':''}" data-id="${p.id}">
+<img src="${photos[p.id]}" alt="${p[lang]}" style="width:100%;height:180px;object-fit:cover;border-radius:10px">
+<h3>${p[lang]}</h3>
+<p>${p.unit}</p>
+<div class="price">${p.price.toLocaleString()} ກີບ</div>
+</article>`).join("");
+document.querySelectorAll(".product").forEach(el=>el.onclick=()=>{
+selected=el.dataset.id;
+render();
+update()
+});
+}
+
 function update(){let p=items.find(x=>x.id===selected),q=Math.max(1,parseInt($("qty").value)||1);$("chosen").textContent=p[lang];$("total").textContent=(p.price*q).toLocaleString()+" ກີບ"}
 $("qty").addEventListener("input",update);
 $("language").onchange=e=>{lang=e.target.value;document.querySelectorAll("[data-th]").forEach(el=>el.textContent=el.dataset[lang]);render();update()};
